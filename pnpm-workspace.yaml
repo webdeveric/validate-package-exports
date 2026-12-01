@@ -15,6 +15,9 @@ enablePrePostScripts: true
 
 minimumReleaseAge: 2880 # 2 day
 
+minimumReleaseAgeExclude:
+  - '@webdeveric/utils@2.0.0'
+
 minimumReleaseAgeExcludePrune: true
 
 overrides:
