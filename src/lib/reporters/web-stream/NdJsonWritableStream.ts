@@ -3,7 +3,7 @@ import { WritableStream, type UnderlyingSink } from 'node:stream/web';
 import { ResultCode, type Result } from '@lib/Result.js';
 import { stdoutWritableStream } from '@utils/stdoutWritableStream.js';
 
-import type { JsonValue } from '@webdeveric/utils/types';
+import type { JsonValue } from '@webdeveric/utils/types/common';
 
 export interface NdJsonWritableStreamOptions {
   info?: boolean;

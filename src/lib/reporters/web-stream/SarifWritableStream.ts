@@ -12,7 +12,7 @@ import type { JsonStringifySpace } from '@src/types.js';
 import { getJsonRegion } from '@utils/getJsonRegion.js';
 import { stdoutWritableStream } from '@utils/stdoutWritableStream.js';
 
-import type { JsonValue } from '@webdeveric/utils/types';
+import type { JsonValue } from '@webdeveric/utils/types/common';
 
 export interface SarifWritableStreamOptions {
   toolName: string;
