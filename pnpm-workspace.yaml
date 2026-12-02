@@ -15,10 +15,16 @@ enablePrePostScripts: true
 
 minimumReleaseAge: 2880 # 2 day
 
+minimumReleaseAgeExclude:
+  - '@webdeveric/utils@2.0.0'
+
 minimumReleaseAgeExcludePrune: true
 
 overrides:
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
   glob@>=9.0.0 <=14.0.1: ^14.0.2
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  tar@>=7.5.22 <8.0.0: ^8.0.0
 
 update:
   githubActions: true
