@@ -5,10 +5,6 @@ allowBuilds:
 audit:
   ignorePrune: true
 
-auditConfig:
-  ignoreGhsas:
-    - GHSA-g3hv-75wg-m249 # minimatch <11.0.1 via @npmcli/arborist; minimatch override breaks linting
-
 autoInstallPeers: true
 
 enablePrePostScripts: true
@@ -21,10 +17,10 @@ minimumReleaseAgeExclude:
 minimumReleaseAgeExcludePrune: true
 
 overrides:
-  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
-  glob@>=9.0.0 <=14.0.1: ^14.0.2
+  glob@<=14.0.5: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
   minimatch@>=7.4.0 <=11.0.7: ^11.0.8
-  tar@>=7.5.22 <8.0.0: ^8.0.0
+  tar@<8.0.2: ^8.0.2
 
 update:
   githubActions: true
