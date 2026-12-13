@@ -21,7 +21,7 @@
   "bugs": {
     "url": "https://github.com/webdeveric/validate-package-exports/issues"
   },
-  "homepage": "https://github.com/webdeveric/validate-package-exports/#readme",
+  "homepage": "https://github.com/webdeveric/validate-package-exports/",
   "type": "module",
   "bin": {
     "validate-package-exports": "dist/cli.mjs"
@@ -35,13 +35,13 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.28.0",
+      "version": "12.29.0",
       "onFail": "warn"
     },
     "runtime": [
       {
         "name": "node",
-        "version": "^26.14.0",
+        "version": "^26.15.0",
         "onFail": "download"
       }
     ]
@@ -74,7 +74,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/npm-packlist": "^7.0.3",
     "@types/npmcli__arborist": "^6.3.3",
     "@typescript/native": "npm:typescript@^7.1.0-dev.20261202.1",
@@ -89,10 +89,10 @@
     "esbuild": "^0.28.2",
     "esbuild-plugin-clean": "^1.0.1",
     "esbuild-plugin-environment": "^0.5.0",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-import-x": "^4.20.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
@@ -100,7 +100,7 @@
     "prettier": "^3.10.2",
     "semantic-release": "^25.0.9",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }
