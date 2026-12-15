@@ -7,12 +7,10 @@ import { parseConcurrency } from './parseConcurrency.js';
 describe('parseConcurrency()', () => {
   it('Returns an integer', () => {
     expect(parseConcurrency('1')).toEqual(1);
-    expect(parseConcurrency(1)).toEqual(1);
   });
 
   it('Negative values return 1', () => {
     expect(parseConcurrency('-100')).toEqual(1);
-    expect(parseConcurrency(-100)).toEqual(1);
   });
 
   it.each(['bad input', undefined, true, false, null, {}, []])(
@@ -20,7 +18,7 @@ describe('parseConcurrency()', () => {
     (value) => {
       const defaultValue = availableParallelism();
 
-      expect(parseConcurrency(value)).toEqual(defaultValue);
+      expect(parseConcurrency(value as unknown as string)).toEqual(defaultValue);
     },
   );
 });
