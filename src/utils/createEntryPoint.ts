@@ -1,4 +1,4 @@
-import { relative, dirname, basename } from 'node:path';
+import { basename, dirname, relative } from 'node:path';
 
 import type { EntryPoint, ItemPath, PackageContext } from '@src/types.js';
 

@@ -6,7 +6,7 @@ import { prefix } from '@webdeveric/utils/prefix';
 import { unique } from '@webdeveric/utils/unique';
 
 import { PackageJsonValidator } from '@lib/PackageJsonValidator.js';
-import { ResultCode, Result } from '@lib/Result.js';
+import { Result, ResultCode } from '@lib/Result.js';
 import { SignalError } from '@src/errors/SignalError.js';
 import { ExitCode } from '@src/types.js';
 import { createCliContext } from '@utils/createCliContext.js';
