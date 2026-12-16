@@ -12,6 +12,7 @@
     "esbuild",
     "esm",
     "memfs",
+    "nonwords",
     "npmcli",
     "nvmrc",
     "outdir",
