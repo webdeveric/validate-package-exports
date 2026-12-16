@@ -18,7 +18,8 @@ export const cliArgsConfig = Object.freeze({
       type: 'string',
       multiple: true,
       default: [],
-      description: 'Specify which custom conditions are used only during development',
+      description:
+        'Specify which custom conditions are used only during development\nRepeat the flag or use a comma-separated list',
     },
     reporter: {
       type: 'string',
@@ -70,12 +71,14 @@ export const cliArgsConfig = Object.freeze({
       type: 'boolean',
       default: false,
       short: 'v',
+      hideDefault: true,
       description: 'Print the version number',
     },
     help: {
       type: 'boolean',
       default: false,
       short: 'h',
+      hideDefault: true,
       description: 'Show this help screen',
     },
   },

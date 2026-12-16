@@ -45,6 +45,10 @@ export type CustomParseArgsOptionDescriptor = ParseArgsOptionDescriptor & {
    * This is the description that will be shown on the help screen.
    */
   description: string;
+  /**
+   * Set to `true` to leave the default value off the help screen.
+   */
+  hideDefault?: boolean;
 };
 
 export type ParseArgsOptionStringDescriptor = CustomParseArgsOptionDescriptor & {

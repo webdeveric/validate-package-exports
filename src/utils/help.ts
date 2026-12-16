@@ -8,6 +8,10 @@ import type { CliContext } from '@utils/createCliContext.js';
 import { hyperlink } from '@utils/terminal.js';
 
 function getDescriptorDefaultValue(descriptor: CustomParseArgsConfig['options'][string]): string | boolean | undefined {
+  if (descriptor.hideDefault) {
+    return undefined;
+  }
+
   const defaultValue = 'default' in descriptor ? descriptor.default : undefined;
 
   if (Array.isArray(defaultValue)) {
