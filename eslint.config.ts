@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import stylistic from '@stylistic/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettierConfig from 'eslint-config-prettier/flat';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
@@ -86,7 +87,10 @@ export default defineConfig([
   globalIgnores(['coverage/', 'dist/', 'private/', 'cache/']),
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-    plugins: { js },
+    plugins: {
+      js,
+      '@stylistic': stylistic,
+    },
     extends: ['js/recommended'],
     languageOptions: { globals: globals.node },
   },
@@ -134,6 +138,7 @@ export default defineConfig([
             caseInsensitive: true,
           },
           groups: ['builtin', 'external', 'internal', 'parent', ['sibling', 'index'], 'type'],
+          named: { enabled: true, types: 'types-last' },
           'newlines-between': 'always',
           pathGroups: [
             {
@@ -182,7 +187,6 @@ export default defineConfig([
           properties: 'never',
         },
       ],
-      'lines-between-class-members': ['error', 'always'],
       'no-await-in-loop': 'error',
       'no-promise-executor-return': 'error',
       'no-restricted-imports': [
@@ -196,22 +200,14 @@ export default defineConfig([
           ],
         },
       ],
+      'no-constant-binary-expression': 'error',
       'no-template-curly-in-string': 'error',
       'no-throw-literal': 'error',
       'no-var': 'error',
       'object-shorthand': ['error', 'always'],
-      'padding-line-between-statements': [
-        'error',
-        { blankLine: 'always', next: 'return', prev: '*' },
-        { blankLine: 'always', next: '*', prev: ['const', 'let', 'var'] },
-        { blankLine: 'any', next: ['const', 'let', 'var'], prev: ['const', 'let', 'var'] },
-        { blankLine: 'always', next: '*', prev: 'directive' },
-        { blankLine: 'any', next: 'directive', prev: 'directive' },
-      ],
       'prefer-const': ['error', { destructuring: 'all' }],
       'prefer-object-has-own': 'warn',
       'prefer-promise-reject-errors': 'error',
-      'spaced-comment': ['error', 'always'],
       strict: ['error', 'safe'],
       '@typescript-eslint/default-param-last': 'error',
       '@typescript-eslint/no-floating-promises': 'error',
@@ -223,6 +219,52 @@ export default defineConfig([
       'default-param-last': 'off',
       'no-shadow': 'off',
       'no-use-before-define': 'off',
+    },
+  },
+  {
+    // Formatting rules
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    rules: {
+      '@stylistic/arrow-spacing': ['error', { after: true, before: true }],
+      '@stylistic/comma-dangle': ['warn', 'always-multiline'],
+      '@stylistic/comma-spacing': ['error', { after: true, before: false }],
+      '@stylistic/comma-style': ['error', 'last'],
+      '@stylistic/eol-last': 'error',
+      '@stylistic/function-call-spacing': ['error', 'never'],
+      '@stylistic/key-spacing': ['error', { afterColon: true, beforeColon: false, mode: 'strict' }],
+      '@stylistic/keyword-spacing': ['error', { after: true, before: true }],
+      // Replaces the deprecated `object-curly-spacing` and `object-property-newline` rules.
+      '@stylistic/list-style': [
+        'error',
+        {
+          overrides: {
+            '()': 'off',
+            '[]': 'off',
+            '<>': 'off',
+            '{}': { singleLine: { spacing: 'always' } },
+          },
+        },
+      ],
+      '@stylistic/lines-between-class-members': ['error', 'always'],
+      '@stylistic/new-parens': 'warn',
+      '@stylistic/no-multiple-empty-lines': ['warn', { max: 1, maxBOF: 0, maxEOF: 1 }],
+      '@stylistic/padded-blocks': ['error', 'never'],
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', next: 'return', prev: '*' },
+        { blankLine: 'always', next: '*', prev: ['const', 'let', 'var'] },
+        { blankLine: 'any', next: ['const', 'let', 'var'], prev: ['const', 'let', 'var'] },
+        { blankLine: 'always', next: '*', prev: 'directive' },
+        { blankLine: 'any', next: 'directive', prev: 'directive' },
+      ],
+      '@stylistic/quote-props': ['warn', 'as-needed'],
+      '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
+      '@stylistic/semi': ['error', 'always'],
+      '@stylistic/space-infix-ops': ['error', { int32Hint: true }],
+      '@stylistic/space-unary-ops': ['error', { nonwords: false, words: true }],
+      '@stylistic/spaced-comment': ['error', 'always'],
+      '@stylistic/switch-colon-spacing': ['error', { after: true, before: false }],
+      '@stylistic/template-tag-spacing': ['error', 'never'],
     },
   },
   {
