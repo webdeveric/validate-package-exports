@@ -13,12 +13,12 @@ describe('parseConcurrency()', () => {
     expect(parseConcurrency('-100')).toEqual(1);
   });
 
-  it.each(['bad input', undefined, true, false, null, {}, []])(
+  it.each(['bad input', '', ' ', '1.5', '1two', 'NaN'])(
     'Defaults to availableParallelism() when given "%s"',
     (value) => {
       const defaultValue = availableParallelism();
 
-      expect(parseConcurrency(value as unknown as string)).toEqual(defaultValue);
+      expect(parseConcurrency(value)).toEqual(defaultValue);
     },
   );
 });
