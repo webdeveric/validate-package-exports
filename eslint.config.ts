@@ -222,33 +222,10 @@ export default defineConfig([
     },
   },
   {
-    // Formatting rules
+    // Formatting rules that Prettier does not handle. Anything Prettier controls belongs to Prettier.
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
     rules: {
-      '@stylistic/arrow-spacing': ['error', { after: true, before: true }],
-      '@stylistic/comma-dangle': ['warn', 'always-multiline'],
-      '@stylistic/comma-spacing': ['error', { after: true, before: false }],
-      '@stylistic/comma-style': ['error', 'last'],
-      '@stylistic/eol-last': 'error',
-      '@stylistic/function-call-spacing': ['error', 'never'],
-      '@stylistic/key-spacing': ['error', { afterColon: true, beforeColon: false, mode: 'strict' }],
-      '@stylistic/keyword-spacing': ['error', { after: true, before: true }],
-      // Replaces the deprecated `object-curly-spacing` and `object-property-newline` rules.
-      '@stylistic/list-style': [
-        'error',
-        {
-          overrides: {
-            '()': 'off',
-            '[]': 'off',
-            '<>': 'off',
-            '{}': { singleLine: { spacing: 'always' } },
-          },
-        },
-      ],
       '@stylistic/lines-between-class-members': ['error', 'always'],
-      '@stylistic/new-parens': 'warn',
-      '@stylistic/no-multiple-empty-lines': ['warn', { max: 1, maxBOF: 0, maxEOF: 1 }],
-      '@stylistic/padded-blocks': ['error', 'never'],
       '@stylistic/padding-line-between-statements': [
         'error',
         { blankLine: 'always', next: 'return', prev: '*' },
@@ -257,14 +234,7 @@ export default defineConfig([
         { blankLine: 'always', next: '*', prev: 'directive' },
         { blankLine: 'any', next: 'directive', prev: 'directive' },
       ],
-      '@stylistic/quote-props': ['warn', 'as-needed'],
-      '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
-      '@stylistic/semi': ['error', 'always'],
-      '@stylistic/space-infix-ops': ['error', { int32Hint: true }],
-      '@stylistic/space-unary-ops': ['error', { nonwords: false, words: true }],
       '@stylistic/spaced-comment': ['error', 'always'],
-      '@stylistic/switch-colon-spacing': ['error', { after: true, before: false }],
-      '@stylistic/template-tag-spacing': ['error', 'never'],
     },
   },
   {
