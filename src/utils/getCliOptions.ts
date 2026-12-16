@@ -25,27 +25,22 @@ export function getCliOptions(args?: NodeJS.Process['argv']): Readonly<CliOption
 
   const { values, positionals } = parseArgs(config);
 
-  const noBail = values['no-bail'] ?? config.options['no-bail'].default;
-  const noInfo = values['no-info'] ?? config.options['no-info'].default;
-  const noDebug = values['no-debug'] ?? config.options['no-debug'].default;
-  const devCondition = values['dev-condition'] ?? config.options['dev-condition'].default;
-
-  const isReporter = is('text', 'ndjson', 'json', 'sarif', 'github');
+  const isReporter = is(...config.options.reporter.options);
 
   return deepFreeze({
-    bail: noBail ? false : (values.bail ?? config.options.bail.default),
-    check: values.check ?? config.options.check.default,
+    bail: values.bail,
+    check: values.check,
     concurrency: parseConcurrency(values.concurrency),
-    reporter: isReporter(values.reporter) ? values.reporter : 'text',
-    devCondition: devCondition.flatMap((item) =>
+    reporter: isReporter(values.reporter) ? values.reporter : config.options.reporter.default,
+    devCondition: values['dev-condition'].flatMap((item) =>
       item.split(',').map((singleDevCondition) => singleDevCondition.trim()),
     ),
-    strictModuleType: values['strict-module-type'] ?? config.options['strict-module-type'].default,
-    info: noInfo ? false : (values.info ?? config.options.info.default),
-    verbose: values.verbose ?? config.options.verbose.default,
-    debug: noDebug ? false : (values.debug ?? config.options.debug.default),
-    help: values.help ?? config.options.help.default,
-    version: values.version ?? config.options.version.default,
+    strictModuleType: values['strict-module-type'],
+    info: values.info,
+    verbose: values.verbose,
+    debug: values.debug,
+    help: values.help,
+    version: values.version,
     packages: positionals.filter((positional) => positional.trim().length),
   });
 }
