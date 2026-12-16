@@ -2,6 +2,7 @@ import { parseArgs, type ParseArgsConfig } from 'node:util';
 
 import { deepFreeze } from '@webdeveric/utils/deepFreeze';
 import { is } from '@webdeveric/utils/predicate/factory/is';
+import { isStringWithLength } from '@webdeveric/utils/predicate/isStringWithLength';
 
 import { cliArgsConfig } from '@src/arguments.js';
 import type { CliOptions } from '@src/types.js';
@@ -32,9 +33,9 @@ export function getCliOptions(args?: NodeJS.Process['argv']): Readonly<CliOption
     check: values.check,
     concurrency: parseConcurrency(values.concurrency),
     reporter: isReporter(values.reporter) ? values.reporter : config.options.reporter.default,
-    devCondition: values['dev-condition'].flatMap((item) =>
-      item.split(',').map((singleDevCondition) => singleDevCondition.trim()),
-    ),
+    devCondition: values['dev-condition']
+      .flatMap((item) => item.split(',').map((singleDevCondition) => singleDevCondition.trim()))
+      .filter(isStringWithLength),
     strictModuleType: values['strict-module-type'],
     info: values.info,
     verbose: values.verbose,
