@@ -1,3 +1,6 @@
+import type { cliArgsConfig } from '@src/arguments.js';
+
+import type { NonEmptyArray } from '@webdeveric/utils/types/arrays';
 import type { Branded } from '@webdeveric/utils/types/branded';
 import type { UnknownRecord } from '@webdeveric/utils/types/records';
 import type { Pretty } from '@webdeveric/utils/types/utils';
@@ -37,14 +40,41 @@ export const logLevelMapping = {
   debug: LogLevel.Debug,
 } as const satisfies Record<LogLevelName, LogLevel>;
 
+export type CustomParseArgsOptionDescriptor = ParseArgsOptionDescriptor & {
+  /**
+   * This is the description that will be shown on the help screen.
+   */
+  description: string;
+  /**
+   * Set to `true` to leave the default value off the help screen.
+   */
+  hideDefault?: boolean;
+};
+
+export type ParseArgsOptionStringDescriptor = CustomParseArgsOptionDescriptor & {
+  type: 'string';
+  options?: Readonly<NonEmptyArray<string>>;
+};
+
+export type ParseArgsOptionBooleanDescriptor = CustomParseArgsOptionDescriptor & {
+  type: 'boolean';
+
+  /**
+   * This controls if `--[no-]` is shown for this flag on the help screen.
+   */
+  showNegative?: boolean;
+};
+
 /**
- * This is basically `ParseArgsConfig`, with a `description` added to the options.
+ * Custom configuration for parsing command-line arguments
  */
-export type ParseArgsConfigWithDescription = Omit<ParseArgsConfig, 'options'> & {
+export type CustomParseArgsConfig = Omit<ParseArgsConfig, 'options'> & {
   options: {
-    [longOption: string]: ParseArgsOptionDescriptor & { description: string };
+    [longOption: string]: ParseArgsOptionStringDescriptor | ParseArgsOptionBooleanDescriptor;
   };
 };
+
+export type ReporterName = Pretty<(typeof cliArgsConfig)['options']['reporter']['options'][number]>;
 
 /**
  * This is the shape of the parsed CLI arguments
@@ -61,7 +91,7 @@ export type CliOptions = {
   concurrency: number;
   devCondition: string[];
   strictModuleType: boolean;
-  reporter: 'text' | 'ndjson' | 'json' | 'sarif' | 'github';
+  reporter: ReporterName;
   info: boolean;
   verbose: boolean;
   debug: boolean;

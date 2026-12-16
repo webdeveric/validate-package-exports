@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { PackageJson } from '@src/types.js';
 
 import { createPackageContext } from './createPackageContext.js';
-import { shouldRequire, shouldImport } from './verifyEntryPoint.js';
+import { shouldImport, shouldRequire } from './verifyEntryPoint.js';
 
 const mockPackageJson = {
   name: 'mock-package',

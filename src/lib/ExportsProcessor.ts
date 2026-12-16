@@ -1,21 +1,21 @@
 import type {
-  ExportsEntryPath,
+  AnyExportsEntry,
+  ConditionalExport,
   EntryPoint,
   ExportsEntry,
-  SubpathExports,
-  ConditionalExport,
-  PackageExports,
+  ExportsEntryPath,
   ItemPath,
-  AnyExportsEntry,
   PackageContext,
+  PackageExports,
+  SubpathExports,
 } from '@src/types.js';
 import { createEntryPoint } from '@utils/createEntryPoint.js';
 import { matchSubpathKey } from '@utils/matchSubpathKey.js';
 import { resolveExportsTarget } from '@utils/resolveExportsTarget.js';
 import {
   isConditionalExport,
-  isExportsEntryPath,
   isExportsEntryArray,
+  isExportsEntryPath,
   isSubpathExports,
 } from '@utils/type-predicate.js';
 

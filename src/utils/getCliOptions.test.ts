@@ -49,6 +49,19 @@ describe('getCliOptions()', () => {
         info: false,
       }),
     );
+
+    expect(getCliOptions(['--debug', '--no-debug'])).toEqual(
+      expect.objectContaining({
+        debug: false,
+      }),
+    );
+
+    // The last flag wins.
+    expect(getCliOptions(['--no-bail', '--bail'])).toEqual(
+      expect.objectContaining({
+        bail: true,
+      }),
+    );
   });
 
   it('--dev-condition flag', () => {

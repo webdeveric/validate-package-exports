@@ -7,7 +7,7 @@ import { trimIndentation } from '@webdeveric/utils/trimIndentation';
 import stringWidth from 'string-width';
 
 import { packageBox } from '@lib/reporters/emoji-icons.js';
-import { checkMark, rightArrow, ballotX, downArrow, warning, curvingRightArrow } from '@lib/reporters/text-icons.js';
+import { ballotX, checkMark, curvingRightArrow, downArrow, rightArrow, warning } from '@lib/reporters/text-icons.js';
 import { ResultCode, type Result } from '@lib/Result.js';
 import { stdoutWritableStream } from '@utils/stdoutWritableStream.js';
 

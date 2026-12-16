@@ -1,7 +1,7 @@
 import { AssertionError } from 'node:assert';
 import { realpathSync } from 'node:fs';
 import { relative } from 'node:path';
-import { pathToFileURL, fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { asError } from '@webdeveric/utils/asError';
 

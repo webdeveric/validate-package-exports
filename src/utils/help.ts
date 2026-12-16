@@ -3,14 +3,39 @@ import { inspect, stripVTControlCharacters } from 'node:util';
 import { dedent } from '@webdeveric/utils/dedent';
 
 import { cliArgsConfig } from '@src/arguments.js';
-import type { ParseArgsConfigWithDescription } from '@src/types.js';
+import type { CustomParseArgsConfig } from '@src/types.js';
 import type { CliContext } from '@utils/createCliContext.js';
 import { hyperlink } from '@utils/terminal.js';
 
-export function optionsOutput(options: ParseArgsConfigWithDescription['options'], indent = 2, gap = 6): string {
-  const optionsDetails = Object.entries(options).map(
+function getDescriptorDefaultValue(descriptor: CustomParseArgsConfig['options'][string]): string | boolean | undefined {
+  if (descriptor.hideDefault) {
+    return undefined;
+  }
+
+  const defaultValue = 'default' in descriptor ? descriptor.default : undefined;
+
+  if (Array.isArray(defaultValue)) {
+    return defaultValue.length ? `[${defaultValue.join(', ')}]` : undefined;
+  }
+
+  return defaultValue;
+}
+
+function getDescriptorDescription(descriptor: CustomParseArgsConfig['options'][string]): string {
+  const defaultValue = getDescriptorDefaultValue(descriptor);
+
+  const optionsString = 'options' in descriptor ? `\nOptions: ${descriptor.options.join(', ')}` : '';
+
+  return `${descriptor.description}${optionsString}${defaultValue !== undefined ? `\nDefault: ${defaultValue}` : ''}`;
+}
+
+export function optionsOutput(config: CustomParseArgsConfig, indent = 2, gap = 4): string {
+  const optionsDetails = Object.entries(config.options).map(
     ([longOption, descriptor]): [optionFlag: string, description: string] => {
-      return [`${'short' in descriptor ? `-${descriptor.short}, ` : ''}--${longOption}`, descriptor.description];
+      const shortFlag = 'short' in descriptor ? `-${descriptor.short}, ` : '';
+      const negate = config.allowNegative && descriptor.type === 'boolean' && descriptor.showNegative;
+
+      return [`${shortFlag}--${negate ? '[no-]' : ''}${longOption}`, getDescriptorDescription(descriptor)];
     },
   );
 
@@ -28,7 +53,7 @@ export function optionsOutput(options: ParseArgsConfigWithDescription['options']
           `\n${descriptionIndentString}`,
         )}`,
     )
-    .join('\n');
+    .join('\n\n');
 }
 
 export const helpScreen = (cliContext: CliContext): string => {
@@ -40,7 +65,7 @@ export const helpScreen = (cliContext: CliContext): string => {
 
     Options:
 
-    ${optionsOutput(cliArgsConfig.options)}
+    ${optionsOutput(cliArgsConfig)}
 
     Source code available at ${hyperlink(process.env['homepage']!)}
   `;

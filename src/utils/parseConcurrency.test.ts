@@ -7,15 +7,13 @@ import { parseConcurrency } from './parseConcurrency.js';
 describe('parseConcurrency()', () => {
   it('Returns an integer', () => {
     expect(parseConcurrency('1')).toEqual(1);
-    expect(parseConcurrency(1)).toEqual(1);
   });
 
   it('Negative values return 1', () => {
     expect(parseConcurrency('-100')).toEqual(1);
-    expect(parseConcurrency(-100)).toEqual(1);
   });
 
-  it.each(['bad input', undefined, true, false, null, {}, []])(
+  it.each(['bad input', '', ' ', '1.5', '1two', 'NaN'])(
     'Defaults to availableParallelism() when given "%s"',
     (value) => {
       const defaultValue = availableParallelism();

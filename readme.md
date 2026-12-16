@@ -23,15 +23,14 @@ yarn add validate-package-exports -D
 | Flag | Description | Default value |
 | --- | --- | --- |
 | `--concurrency` / `-c` | How many tasks to do at the same time | `availableParallelism()` |
-| `--dev-condition` | Specify which custom conditions are used only during development | none |
-| `--strict-module-type` | `require` condition must use `commonjs` and `import`/`module-sync` conditions must use `module` | `false` |
-| `--bail` / `-b` | Stop processing at the first error.<br>Enabled by default when `CI=true` | `process.env.CI === 'true'` |
-| `--no-bail` | Turn off `--bail` | `false` |
-| `--check` / `-s` | Check syntax of JS files | `false` |
+| `--dev-condition` | Specify which custom conditions are used only during development<br>Repeat the flag or use a comma-separated list | none |
 | `--reporter` | Reporter to use for output | `text` |
-| `--verbose` | Use verbose output | `false` |
-| `--info` / `-i` | Show `info` messages.<br>Enabled by default when `RUNNER_DEBUG=1` | `process.env.RUNNER_DEBUG === '1'` |
-| `--no-info` | Turn off `--info` | `false` |
+| `--[no-]strict-module-type` | `require` condition must use `commonjs` and `import`/`module-sync` conditions must use `module` | `false` |
+| `--[no-]bail` / `-b` | Stop processing at the first error<br>Enabled by default when `CI=true` | `process.env.CI === 'true'` |
+| `--[no-]check` / `-s` | Check syntax of JS files | `false` |
+| `--[no-]info` / `-i` | Show `info` messages<br>Enabled by default when `RUNNER_DEBUG=1` | `process.env.RUNNER_DEBUG === '1'` |
+| `--[no-]verbose` | Use verbose output | `false` |
+| `--[no-]debug` / `-d` | Show `debug` messages<br>Enabled by default when `RUNNER_DEBUG=1` | `process.env.RUNNER_DEBUG === '1'` |
 | `--version` / `-v` | Print the version number | `false` |
 | `--help` / `-h` | Show the help screen | `false` |
 

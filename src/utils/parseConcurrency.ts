@@ -15,8 +15,6 @@ import { isIntString } from '@webdeveric/utils/predicate/isIntString';
  * parseConcurrency('bad'); // availableParallelism()
  * ```
  */
-export function parseConcurrency(input: unknown): number {
-  const value = String(input);
-
-  return isIntString(value) ? clamp(1, Number.parseInt(value, 10), availableParallelism()) : availableParallelism();
+export function parseConcurrency(input: string): number {
+  return isIntString(input) ? clamp(1, Number.parseInt(input, 10), availableParallelism()) : availableParallelism();
 }
