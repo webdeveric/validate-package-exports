@@ -67,8 +67,7 @@ const options = {
     clean({
       patterns: ['./dist/*'],
     }),
-    environmentPlugin(['npm_package_name', 'npm_package_version']),
-    environmentPlugin({
+    environmentPlugin('npm_package_name', 'npm_package_version', {
       homepage: pkg.homepage,
     }),
   ],

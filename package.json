@@ -35,13 +35,13 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.30.1",
       "onFail": "warn"
     },
     "runtime": [
       {
         "name": "node",
-        "version": "^26.15.0",
+        "version": "^26.15.1",
         "onFail": "download"
       }
     ]
@@ -78,30 +78,30 @@
     "@types/node": "^22.20.8",
     "@types/npm-packlist": "^7.0.3",
     "@types/npmcli__arborist": "^6.3.3",
-    "@typescript/native": "npm:typescript@^7.1.0-dev.20261202.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@webdeveric/eslint-config-ts": "^0.12.1",
     "@webdeveric/prettier-config": "^0.4.0",
     "commitlint": "^21.3.0",
     "commitlint-plugin-cspell": "^0.9.5",
-    "conventional-changelog-conventionalcommits": "^9.3.1",
+    "conventional-changelog-conventionalcommits": "^10.4.1",
     "cross-env": "^10.1.0",
     "cspell": "^10.7.0",
     "esbuild": "^0.28.2",
     "esbuild-plugin-clean": "^1.0.1",
-    "esbuild-plugin-environment": "^0.5.0",
+    "esbuild-plugin-environment": "^0.6.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import-x": "^4.20.1",
+    "eslint-plugin-import-x": "^4.20.3",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "memfs": "^4.80.1",
     "prettier": "^3.10.3",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   }
 }
