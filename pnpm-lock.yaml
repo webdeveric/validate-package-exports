@@ -195,8 +195,8 @@ importers:
         specifier: ^10.0.5
         version: 10.0.5(supports-color@7.2.0)
       '@webdeveric/utils':
-        specifier: ^2.0.0
-        version: 2.1.0
+        specifier: ^2.3.0
+        version: 2.3.0
       npm-packlist:
         specifier: ^11.3.2
         version: 11.3.2
@@ -1802,8 +1802,8 @@ packages:
     peerDependencies:
       prettier: '>=2.4.0'
 
-  '@webdeveric/utils@2.1.0':
-    resolution: {integrity: sha512-N5PZEKnKV/5hyiMLWvSGr9iFeTuaAI4KG0WOgk5/Me03/FH4W9uCtJto53Nac8SPE8ghMj+z8vJfGHiovohuJw==}
+  '@webdeveric/utils@2.3.0':
+    resolution: {integrity: sha512-nxuwA3GL/yJAWtVk1qk1ZAUWkn1gQ/HRgxehGncNKVr0LeQVU5t7WafM4tGJ/osrSrpblQTlu4rbo+iRkThhfQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   abbrev@5.0.0:
@@ -5635,7 +5635,7 @@ snapshots:
     dependencies:
       prettier: 3.10.3
 
-  '@webdeveric/utils@2.1.0': {}
+  '@webdeveric/utils@2.3.0': {}
 
   abbrev@5.0.0: {}
 
