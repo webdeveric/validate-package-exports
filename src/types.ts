@@ -1,6 +1,6 @@
 import type { cliArgsConfig } from '@src/arguments.js';
 
-import type { NonEmptyArray } from '@webdeveric/utils/types/arrays';
+import type { ItemOf, NonEmptyArray } from '@webdeveric/utils/types/arrays';
 import type { Branded } from '@webdeveric/utils/types/branded';
 import type { UnknownRecord } from '@webdeveric/utils/types/records';
 import type { Pretty } from '@webdeveric/utils/types/utils';
@@ -74,7 +74,7 @@ export type CustomParseArgsConfig = Omit<ParseArgsConfig, 'options'> & {
   };
 };
 
-export type ReporterName = Pretty<(typeof cliArgsConfig)['options']['reporter']['options'][number]>;
+export type ReporterName = Pretty<ItemOf<(typeof cliArgsConfig)['options']['reporter']['options']>>;
 
 /**
  * This is the shape of the parsed CLI arguments
